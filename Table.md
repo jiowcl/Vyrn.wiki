@@ -2,7 +2,6 @@
 
 | Function | Example | Comment |
 | ------ | ------ | ------ |
-| `#` Length | `#"hi"`、`#{1,2,3}` | -- |
 | `table.sort` | `table.sort(nums)` | In-place sorting; **stable** (equal elements are not transposed) |
 | `table.foreach` | `table.foreach(t, f)` | Iterates through key-value pairs; `f` returns a non-`nil` value, ending early |
 | `table.map` | `table.map(t, f)` | Returns a new array (each `f(k,v)` result) |
