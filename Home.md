@@ -17,7 +17,7 @@
 | Loop | `while`, `for i = a, b do`, `for v in list do`, `for i, v in ipairs(t) do`, `repeat` … `until` |
 | Type | `number`, `string`, `table`, `boolean`, `nil`, `func` |
 | Variable | `local`, `global` |
-| Function | `func` `name(args)`, `local func` |
+| Function | `func|def` `name(args)`, `local func|def` |
 Built-in | `print`, `math.*`, `string.*`, `require` |
 OOP | `obj:method()` (with `self` as the first argument) |
 GC | Mark-and-sweep (can be triggered from the VM) |
