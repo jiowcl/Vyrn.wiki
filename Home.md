@@ -133,3 +133,40 @@ REPL / `-e` supports typed `let` (runtime type checking) and global `const` (can
 | `table.reduce(t, init, f)` | Accumulator folding: `f(acc, k, v)` |
 | `table.find(t, f)` | Returns the first matching `k, v`, otherwise `nil` |
 | Eval `while` | `--eval-file` supports `while … do … end` multi-line blocks |
+
+## Vyrn 0.9.6  
+
+| Functionality | Description |
+|------|------|
+| Multiple Return Types | `def f() -> number, number`; Runtime check on `return` item by item |
+| `table.index_of(t, v)` | Linear search of array segments, returns a 1-based index or `nil` |
+| `string.split(s, d, limit)` | Optional third parameter limits the number of segments (remaining segments are merged into the last segment) |
+
+## Vyrn 0.9.7  
+
+| Functionality | Description |
+|------|------|
+| Destructuring Assignment Type | `let a: number, b: number = pair()` — Runtime check of left-hand side item by item |
+| `table.find_index` | Alias ​​of `table.index_of` |
+
+## Vyrn 0.9.8  
+
+| Functionality | Description |
+|------|------|
+| Tuple Return Type | `def f() -> (number, number)` — bracket sugar, equivalent to `-> number, number` |
+| `binding #N` Error | Indicates the binding number when destructuring assignment type mismatch |
+| `function()` of `.vyrn` | dialect < 8 still works. `function()` anonymous; `def()` anonymous still requires dialect ≥ 8 |
+
+## Vyrn 0.9.9  
+| Function | Description |
+|------|------|
+| Tuple let | `let (a, b): (number, string) = pair()` |
+| `parameter #N` | Parameter type error message |
+
+## Vyrn 1.0.0  
+
+| Features | Description |
+|------|------|
+| `struct` | Field type + constructor; `Vec2 { x = 1, y = 2 }` |
+| `import` | `import m from "lib.mod"` sugar; script binding is local |
+| `f { ... }` | Lua-style table literal calling |
