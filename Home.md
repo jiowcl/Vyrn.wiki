@@ -6,6 +6,7 @@
 - [Table](https://github.com/jiowcl/Vyrn/wiki/Table)  
 - [Closure](https://github.com/jiowcl/Vyrn/wiki/Closure)  
 - [Struct](https://github.com/jiowcl/Vyrn/wiki/Struct)  
+- [Dialect](https://github.com/jiowcl/Vyrn/wiki/Dialect)
 
 ## Language  
 
