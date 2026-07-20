@@ -25,3 +25,10 @@ Use `-- vyrn: 12` (or `10` / `11` for partial features) for:
 | GC roots (upvalues / frames) | 1.3.2+ | Closed upvalues and active frame slots included |
 | `--strict` / header `strict` | 1.3.2+ literal checks; **1.4+** local/arithmetic inference |
 | IO file objects | 1.4+ | `io.open` → table with methods; `file` type alias |
+
+## Anonymous Functions  
+
+| Syntax | Dialect |
+|--------|---------|
+| `function() … end` | any `.vyrn` dialect |
+| `def() … end` | dialect ≥ 8 |
