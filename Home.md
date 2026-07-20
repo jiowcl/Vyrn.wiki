@@ -30,7 +30,6 @@
 ## Vyrn 1.4.0
 
 | Project | Description |
-
 |------|------|
 | `--strict` inference | Region variable type, arithmetic/comparison/concatenation operations compile-time inference |
 | `file` type alias | `let f: file = io.open(...)` (equivalent to `table`) |
