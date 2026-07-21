@@ -2,7 +2,7 @@
 
 - [Type Hinting](https://github.com/jiowcl/Vyrn/wiki/Type-Hinting)
 - [Cli](https://github.com/jiowcl/Vyrn/wiki/Cli)  
-- [String](https://github.com/jiowcl/Vyrn/wiki/String)  
+- [String](https://github.com/jiowcl/Vyrn/wiki/Built%E2%80%90in-String)  
 - [Table](https://github.com/jiowcl/Vyrn/wiki/Table)  
 - [Closure](https://github.com/jiowcl/Vyrn/wiki/Closure)  
 - [Struct](https://github.com/jiowcl/Vyrn/wiki/Struct)  
