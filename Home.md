@@ -2,11 +2,10 @@
 
 - [Type Hinting](https://github.com/jiowcl/Vyrn/wiki/Type-Hinting)
 - [Cli](https://github.com/jiowcl/Vyrn/wiki/Cli)  
-- [String](https://github.com/jiowcl/Vyrn/wiki/Built%E2%80%90in-String)  
-- [Table](https://github.com/jiowcl/Vyrn/wiki/Table)  
 - [Closure](https://github.com/jiowcl/Vyrn/wiki/Closure)  
 - [Struct](https://github.com/jiowcl/Vyrn/wiki/Struct)  
-- [Dialect](https://github.com/jiowcl/Vyrn/wiki/Dialect)
+- [Dialect](https://github.com/jiowcl/Vyrn/wiki/Dialect)  
+- [Built-in](https://github.com/jiowcl/Vyrn/wiki/Built%E2%80%90in)  
 
 ## Language  
 
