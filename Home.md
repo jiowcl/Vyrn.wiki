@@ -26,6 +26,45 @@
 | Errors | `file:line number:message` format |
 | Standard Library | `print`, `readline`, `math.*`, `string.*`, `table.*`, `io.*`, `require` |
 
+## Added in v1.5.1  
+
+| Project | Description |
+|------|------|
+| Strict struct returns | `return` under `--strict` checks `-> Vec2` at compile time; `return callee()` compares struct return metadata |
+
+## Added in v1.5.0  
+
+| Project | Description |
+|------|------|
+| `OP_CHECK_RET` struct names | Return type `-> Vec2` uses struct id encoding; errors show struct names |
+| Plain table vs struct | Struct parameters/returns require `_typename`; anonymous tables fail at runtime |
+| Struct field read strict | `v.x` updates compile-time infer from struct metadata (`let n: number = v.x`) |
+| Eval `--strict` header | `RunEval` / `--eval-file` parses script header flags including `strict` |
+
+## Added in v1.4.9  
+
+| Project | Description |
+|------|------|
+| Runtime struct type names | `OP_CHECK_TYPE` reports struct names (e.g. `expected Vec2, got number`); struct instances store `_typename` |
+| Runtime struct identity | When `_typename` is present, parameter checks compare struct names (e.g. `Vec2` vs `Point`) |
+
+## Added in v1.4.8  
+
+| Project | Description |
+|------|------|
+| Strict struct error names | Mismatches show struct names (e.g. `expected Vec2, got number`) for parameters and `let name: Struct` bindings |
+
+## Vyrn v1.4.4 – v1.4.7  
+
+| Project | Description |
+|------|------|
+| Struct infer in paren calls | `(cb)(p)` and `(cb)(Vec2{…})` pass strict checks; `CompileTable` pushes struct id when `ActiveStructLiteralFuncId` is set |
+| Multiline call style | `cb` on one line and `(args)` on the next compile as one call (except `let` initializers; see `LineBoundPostfix`) |
+| `LineBoundPostfix` | Only on `let` rhs: blocks postfix `()`/`{}` from attaching across lines (fixes `let cb = twice` + `(cb)(3)` misparsed as `twice(cb)`) |
+| Ident call strict | Expression statements `foo(arg)` route through `CompileCall` for compile-time arg checks |
+| Paren callee strict | Compile-time checks for dynamic/upvalue `(cb)(arg)` |
+| Upvalue func metadata | `FuncIdForBinding`, `EnclosingFuncIds` chain; `ResolveCalleeFuncId` for non-ident callees |
+
 ## Vyrn 1.4.0
 
 | Project | Description |
