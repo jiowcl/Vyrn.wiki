@@ -26,13 +26,13 @@
 | Errors | `file:line number:message` format |
 | Standard Library | `print`, `readline`, `math.*`, `string.*`, `table.*`, `io.*`, `require` |
 
-## Added in v1.5.1  
+## Vyrn v1.5.1  
 
 | Project | Description |
 |------|------|
 | Strict struct returns | `return` under `--strict` checks `-> Vec2` at compile time; `return callee()` compares struct return metadata |
 
-## Added in v1.5.0  
+## Vyrn v1.5.0  
 
 | Project | Description |
 |------|------|
@@ -41,14 +41,14 @@
 | Struct field read strict | `v.x` updates compile-time infer from struct metadata (`let n: number = v.x`) |
 | Eval `--strict` header | `RunEval` / `--eval-file` parses script header flags including `strict` |
 
-## Added in v1.4.9  
+## Vyrn v1.4.9  
 
 | Project | Description |
 |------|------|
 | Runtime struct type names | `OP_CHECK_TYPE` reports struct names (e.g. `expected Vec2, got number`); struct instances store `_typename` |
 | Runtime struct identity | When `_typename` is present, parameter checks compare struct names (e.g. `Vec2` vs `Point`) |
 
-## Added in v1.4.8  
+## Vyrn v1.4.8  
 
 | Project | Description |
 |------|------|
