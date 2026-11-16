@@ -26,6 +26,146 @@
 | Errors | `file:line number:message` format |
 | Standard Library | `print`, `readline`, `math.*`, `string.*`, `table.*`, `io.*`, `require` |
 
+## Vyrn v1.6.12  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Native DLL C ABI 3 | `include/vyrn.h` / `Vyrn.dll` | error codes, `vyrn_copy_string`, coroutine host APIs |
+| C++ full demo | `examples/native/cpp/demo.cpp` | multi / table / logger / coroutine / error codes |
+
+## Vyrn v1.6.11  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Native DLL C ABI 2 | `include/vyrn.h` / `Vyrn.dll` | multi-ret, globals, table get/set, limits, print logger |
+| Embed host ID range | `-200..-263` | Excluded from `Builtin_IdToSlot` so host callbacks dispatch correctly |
+
+## Vyrn v1.6.10  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| `table.fields(t)` | `table.fields(p)` | Struct → ordered names; plain table → non-`_` string keys; ID `-270` |
+| Table hash overflow band | bootstrap libs | Overflow starts past inline metas; no stale get from empty probe slots |
+| Bench limits | `bench_limits.txt` | Caps for `bench_struct_field`, `bench_multret_wrap`, tighter `benchmark.vyrn` |
+| `--dump` dense slots | `; dense N name` | 1-based dense index for `GET/SET_STRUCT_FIELD` |
+| Strict dynamic bracket | `p[k]=v` under `--strict` | Non-literal / unknown key → hard error; literal known fields still type-check |
+| `_typename` | StructMeta | Runtime identity for `pairs` / type checks; omitted from `table.fields` |
+
+## Vyrn v1.6.9  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| `ipairs` skips struct fields | `ipairs(p)` | Starts after field count; pure structs yield nothing; use `pairs` for names |
+| Strict bracket field assign | `p["x"] = v` under `--strict` | Same field-type check as `p.x = v` when key is a string literal |
+| Dense-only edge tests | `struct_dense_compat`, REPL chunks | Dynamic keys, pairs meta, ipairs extra slot |
+| Struct field bench | `bench_struct_field.vyrn` | Hot `.field` / dense literal path |
+
+## Vyrn v1.6.8  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Struct dense-only SET | `OP_SET_STRUCT_FIELD` | No string dual-write; `.field` still dense get |
+| Struct `t["x"]` / `pairs` | StructMeta + TableGet/NextPair | Named keys via `_typename`; compile-known `t["field"]` → struct field ops |
+| Dense-only follow-ups | method / REPL / wrap | `self` typed; methods after fields; REPL keeps struct meta; user `wrap` ≠ builtin |
+| Leaf user-call setup | VM | Skip pack/param copy when non-vararg and args complete |
+| Numeric opcode fast path | VM | In-place number arith; insn map base cache |
+
+## Vyrn v1.6.7  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Varargs | `def f(a, ...)`, `...`, `select("#", ...)` | Extras packed into `__va`; `OP_UNPACK_LOCAL` expands |
+| Strict no-meta upvalue | statement / `return w()` under strict | Hard error; call-arg sites still warn + conservative VAR |
+| Runtime type checks | `OP_CHECK_TYPE` / `OP_CHECK_RET` | Emitted only under `--strict` / `vyrn: N strict` (non-strict annotations are unchecked at runtime) |
+| `table.pack` / `next` | `table.pack(...)`, `next(t [, k])` | Pack sets `n`; `next` is VAR multi-ret |
+| WS client timeouts | test runner TcpClient | 5s connect/read |
+
+## Vyrn v1.6.6  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Call-before-bind wrap expand | `print(w())` before `w = coroutine.wrap(f)` | No-meta upvalue calls use conservative VAR (`_varret_unknown`) + `[warn]`; outer call gets `CALL_MULTRET` |
+| Indirect no-meta hygiene | `(w)()`, `w{}` | Flag cleared on `.` / `[]`; paren/brace call sites warn like IDENT |
+| File-start LineBound | first stmt `print(...)` | Regression for `TokPos=0` / `CurLine` |
+| `select` / `unpack` | `select(n, a, b, ...)`, `select("#", ...)`, `table.unpack` / `unpack` | Explicit-arg `select` (no `...` varargs yet); VAR arity |
+| Strict wrap/upvalue matrix | `strict_wrap_upvalue_matrix` | Early / late / before-bind / paren / late FuncId |
+
+## Vyrn v1.6.5  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Non-callable call error | `x()` when `x` is not a function | Runtime `attempt to call a <type> value` (tables included) |
+| Statement-bound postfix calls | `f(x)` or `(cb)(p)` then newline `(...)` | Expression statements (IDENT-led and paren-led) do not glue a next-line `(...)` / `{...}` onto the previous result |
+| Upvalue call without meta warn | `w()` when upvalue lacks callable/FuncId meta | Compile-time `[warn]`; as of 1.6.6 call-arg sites also expand via conservative VAR |
+| Non-tail return truncation | `return f(), g` / `yield f(), g` | Mid multi-return expressions keep only the first result |
+| Late upvalue FuncId/struct | `cb = accept` then nested `cb(p)` under `--strict` | Store refreshes FuncId / file / struct metadata for later call sites |
+| Strict multi-return bytecode | `CALL_MULTRET` / `TRUNC_LAST_CALL` | Nested builtin calls compile explicit stack behavior; `OP_CALL` no longer scans for a misplaced function |
+
+## Vyrn v1.6.3  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Builtin multi-return args | `print(coroutine.resume(co))` | `returnArity` on builtins; variable builtins use `OP_CALL_MULTRET` |
+| WS + coroutine | `on_ws_message` + `coroutine.resume` | Staged handler |
+
+## Vyrn v1.6.2  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Multi-return as call arg | `print(f())`, `g(a(), b)` | Last arg expands all returns; earlier multi-return args keep first value only |
+| Coroutine close | `coroutine.close(co)` | Suspended → dead; running → `false, err`; dead → `true` |
+
+## Vyrn v1.6.1  
+
+| Feature | Syntax | Notes |
+|---------|--------|-------|
+| Coroutine wrap | `coroutine.wrap(f)` | Returns a function that resumes the coroutine; same `true, ...` / `false, err` convention as `resume` |
+| Running coroutine | `coroutine.running()` | Returns the active coroutine table, or `nil` on the main thread |
+| Yieldable check | `coroutine.isyieldable()` | `true` while executing inside a coroutine |
+| Error propagation | `coroutine.resume` / wrap call | On error: `false, message`, coroutine status `dead` |
+
+## Vyrn v1.6.0  
+
+| Feature | Syntax | Notes |
+|---------|--------|-------|
+| Coroutines | `coroutine.create(f)`, `coroutine.resume(co, ...)`, `coroutine.yield(...)`, `coroutine.status(co)` | Table-backed snapshots; main thread save/restore |
+| Yield statement | `yield expr` | Opcode `OP_YIELD` (#56); `yield` outside coroutine is a runtime error |
+
+## Vyrn v1.5.12  
+
+| Feature | Syntax | Notes |
+|---------|--------|-------|
+| Global tuple call fast path | REPL `let a, b = f()` | `CALL_SET_MULTI_GLOBAL` |
+| Augment peephole | `i += C`, `i = i + C` | constant `C` ≠ 1 |
+| Build mtime skip | `ins = {...}` in target | skip when outs newer than ins + dep outs |
+
+## Vyrn v1.5.11  
+
+| Feature | Syntax | Notes |
+|---------|--------|-------|
+| Tuple call fast path | `let a, b = f()` | `CALL_SET_MULTI` when callee return arity matches binding count (single RHS expr) |
+| Observed return arity | `return a, b` | Inferred arity for unannotated `def` used by the fast path |
+
+## Vyrn v1.5.10  
+
+| Feature | Syntax | Notes |
+|---------|--------|-------|
+| Opcode histogram | `--opcode-hist` / header `opcode-hist` | Top-20 opcode counts after run; diagnostic only |
+| Increment peephole | `i = i + 1`, `i += 1`, `i -= 1`, `i -= 1` | `INC_LOCAL` / `DEC_LOCAL` (or global) instead of load/add/store |
+
+## Vyrn v1.5.9  
+
+| Feature | Syntax | Notes |
+|---------|--------|-------|
+| `vyrn build` | `build [target] [-f build.vyrn] [--force]` | Evaluates `global build` table; runs `cmd` per target; `[skip]` when `outs` are up to date |
+| `vyrn bundle` | `bundle <entry.vyrn> [-o out.vyrn]` | Inlines `require` / `import` graph into one script |
+| `--tree-shake` | bundle flag | Prunes unused `def` exports per named import graph |
+| `--source-map` | bundle flag | Writes `<out>.map` JSON (version 1; stub mappings) |
+| `vyrn serve` | `serve <script.vyrn> [--port N] [--duration SEC]` | WebSocket server on `127.0.0.1`; script defines optional handlers |
+| `on_ws_connect` / `on_ws_message` / `on_ws_close` | global `def` | Message handler return value is sent as text reply; `on_ws_connect` returning `false` responds with HTTP 403 (no upgrade) |
+| `on_tick(dt)` | global `def` | ~100ms poll callback; `dt` in seconds |
+| `ws.send` / `ws.broadcast` | builtins | Push text to one or all connected clients |
+
 ## Vyrn v1.5.1  
 
 | Project | Description |
