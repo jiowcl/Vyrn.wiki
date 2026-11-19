@@ -1,5 +1,6 @@
 # Welcome to the Vyrn wiki!  
 
+- [Language](https://github.com/jiowcl/Vyrn/wiki/Language)
 - [Type Hinting](https://github.com/jiowcl/Vyrn/wiki/Type-Hinting)
 - [Cli](https://github.com/jiowcl/Vyrn/wiki/Cli)  
 - [Closure](https://github.com/jiowcl/Vyrn/wiki/Closure)  
