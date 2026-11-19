@@ -16,9 +16,10 @@
 | Comparison | `==`, `~=`, `<`, `<=`, `>`, `>=` |
 | Operation | `+`, `-`, `*`, `/`, `..`, `++`, `--` |
 | Loop | `while`, `for i = a, b do`, `for v in list do`, `for i, v in ipairs(t) do`, `repeat` … `until` |
-| Type | `number`, `string`, `table`, `boolean`, `nil`, `func` |
+| Type | `number`, `string`, `table`, `boolean`, `nil`, `func`, `struct`, `enum` |
 | Variable | `local`, `global` |
-| Function | `func` `name(args)`, `local func` |
+| Function | `def`, `func` `name(args)`, `local func` |
+| Modules | `require`, `import` (named / star) |
 | Built-in | `print`, `math.*`, `string.*`, `require` |
 | OOP | `obj:method()` (with `self` as the first argument) |
 | GC | Mark-and-sweep (can be triggered from the VM) |
