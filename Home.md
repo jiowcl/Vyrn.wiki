@@ -7,26 +7,6 @@
 - [Dialect](https://github.com/jiowcl/Vyrn/wiki/Dialect)  
 - [Built-in](https://github.com/jiowcl/Vyrn/wiki/Built%E2%80%90in)  
 
-## Language  
-
-| Category | Support |
-|------|------|
-| Conditional | `if` / `elseif` / `else` / `end` |
-| Logic | `and`, `or`, `not` |
-| Comparison | `==`, `~=`, `<`, `<=`, `>`, `>=` |
-| Operation | `+`, `-`, `*`, `/`, `..`, `++`, `--` |
-| Loop | `while`, `for i = a, b do`, `for v in list do`, `for i, v in ipairs(t) do`, `repeat` … `until` |
-| Type | `number`, `string`, `table`, `boolean`, `nil`, `func`, `struct`, `enum` |
-| Variable | `local`, `global` |
-| Function | `def`, `func` `name(args)`, `local func` |
-| Modules | `require`, `import` (named / star) |
-| Built-in | `print`, `math.*`, `string.*`, `require` |
-| OOP | `obj:method()` (with `self` as the first argument) |
-| GC | Mark-and-sweep (can be triggered from the VM) |
-| Execution | Reads and executes `*.vyrn` or `*.lua` scripts |
-| Errors | `file:line number:message` format |
-| Standard Library | `print`, `readline`, `math.*`, `string.*`, `table.*`, `io.*`, `require` |
-
 ## Vyrn v1.6.12  
 
 | Feature | Syntax / API | Notes |
