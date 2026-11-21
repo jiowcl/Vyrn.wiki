@@ -8,6 +8,179 @@
 - [Dialect](https://github.com/jiowcl/Vyrn/wiki/Dialect)  
 - [Built-in](https://github.com/jiowcl/Vyrn/wiki/Built%E2%80%90in)  
 
+## Vyrn v1.6.41  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| path size/mtime/copy | `path.size` / `mtime` / `copy` | File metadata + copy |
+| file:read byte count | `f:read(n)` / `io.read(n)` | Lua-like; legacy `io.read(handle, mode)` kept |
+| WS handshake hygiene | serve accept path | Id assigned on upgrade; probes skip `on_ws_close` |
+| Metatables (1.6.138) | `setmetatable` / `getmetatable` | `__index` / `__newindex` / `__tostring` / arithmetic family |
+| Metamethods (1.6.139) | `__eq` / `__lt` / `__le` / `__len` / `__call` / `__concat` / `__unm` | Lua 5.4 rules; string type metatable; `--strict` does not type them |
+| `rawlen` / `__pairs` / `ipairs` `__index` / `__name` (1.6.140) | `rawlen`; `pairs()` `__pairs`; `ipairs` uses `__index`; `__name` in type errors | Lua 5.4; no `__ipairs`; `--strict` does not type them |
+
+## Vyrn v1.6.40  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| PureBasic target | 6.41 | Docs / CI / project alignment |
+| Upvalue mutate | `++` / `+=` / `x = x ± N` | Unified `EmitNameNumericDelta`; no `INC_GLOBAL` shadow |
+| WS surface | `send` string id / `send_binary` / HTTP www | Opcode-2 + max-clients refuse |
+| WS examples + CI | chat / json / arena / embed arena | DEMO.md; CLI smokes; `embed-ws-arena-cli` |
+| Native header | `include/vyrn.h` | File banner: ABI, string lifetime |
+
+## Vyrn v1.6.39  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| path | `path.chdir` | Change cwd |
+| io | `file:seek` / `io.seek` | Byte seek set/cur/end |
+
+## Vyrn v1.6.38  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| raw* | `rawget` / `rawset` / `rawequal` | Direct table access; identity eq for tables/funcs |
+| os.setenv | `os.setenv(name, value\|nil)` | CLI only; DLL/IDE reject like `os.exit` |
+
+## Vyrn v1.6.37  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| string | `replace` / `padleft` / `padright` | Plain replace with optional count; pad helpers |
+| table / path | `table.assign` / `path.abspath` | Shallow merge into dst; absolute path |
+
+## Vyrn v1.6.36  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Cooperative cancel | `vyrn_request_cancel` | ABI 5; IDE Stop; `VYRN_ERR_CANCELLED` |
+
+## Vyrn v1.6.35  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| math | `sign` / `lerp` / `remap` / `atan2` | Game-tick helpers; `atan2` ≡ two-arg `atan` |
+| path | `mkdirs` / `rmdir` | Recursive parents / recursive remove |
+| xpcall / GC | `xpcall`, `collectgarbage` | msgh on failure; `count` = approximate heap KB (1.6.79; includes closures and upvalue cells since 1.6.93) |
+
+## Vyrn v1.6.34  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| cooperative_io host | `Define Dim outs` | Fixes PB “Illegal operator for Define” |
+
+## Vyrn v1.6.33  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Minigame isolation | embed host | Continue after `on_tick` script error |
+
+## Vyrn v1.6.32  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Native build timeout | `build_native.ps1 -TimeoutSec` | Default 120s; kills hung pbcompiler |
+
+## Vyrn v1.6.31  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| create rebind types | `co = coroutine.create(g)` | Infer-stash `coroutine.thread` + worker FuncId |
+| Embed error table | `VYRN_ERR_*` | Documented in Embed.md |
+| typed_tour coroutines | examples/vyrn | yield / wrap / resume / rebind |
+
+## Vyrn v1.6.30  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| Console flush | Runtime / CLI | Avoids missing `[timing]` under redirected stdout |
+| create to resume types | `coroutine.create` + typed `resume` | Stashes worker FuncId for `--strict` |
+| Stdlib boundary | Builtins.md | Explicit out-of-scope: `debug.*`, `string.pack`, … |
+
+## Vyrn v1.6.29  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| table.insert mid | `insert(t,pos,v)` | Shifts array tail |
+| math.random fix | `random(m,n)` | Inclusive `m..n` |
+| math | `asin` / `acos` / `clamp` | Domain-checked inverse trig |
+| path.cwd | `path.cwd()` | GetCurrentDirectory |
+| Typed yield | `yield` under `--strict` | Matches `->` / `return` checks |
+| SET_TABLE_LL_K_ADD | peephole | Sieve clear stride |
+| vyrn_version | native API | Product string; ABI stays 3 |
+
+## Vyrn v1.6.28
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| string | `byte` range multi-ret | Cap `#Vyrn_MaxReturnTypes`; OOB to nil |
+| table | `clear` | Keeps table alive |
+| os | `exit([code])` | CLI process exit; unsafe in embeds |
+| io.lines | eager table | Documented (not Lua iterator); strip `\r` |
+| Strict wrap returns | `return w()` | Inner FuncId stashed on wrap binding |
+| EQ peepholes | `EQ_JMP_FALSE` / `GET_TABLE_LL_EQ_K_JMP` | Sieve-style `t[k] == const` |
+
+## Vyrn v1.6.27  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| string | `contains` / `match` / `gmatch` / find+gsub multi-ret | Lua 5.4 patterns since 1.6.75 (`find` with `plain=true` stays literal); `gmatch` is a Lua iterator since 1.6.77 (was an eager array) |
+| math | `modf` / `atan`[,`atan2`] | Multi-ret `modf` |
+| table | `slice` / `move` | Lua-like array helpers |
+| Strict typed tour | `examples/vyrn/typed_tour*.vyrn` | `-- vyrn: 12 strict` |
+
+## Vyrn v1.6.26  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| CLI `bin/` | `bin/LuaLiteVM_build.exe` | `run_tests` / `run_bench` output |
+| `tonumber` | `tonumber(v [, base])` | Lua 5.4 numerals (decimal, exponent, hex, hex float; 1.6.113) or an integer in base 2..36 |
+| math | `max`/`min` n-arg; `log`/`exp`/`log10`; `math.huge` | Complements existing `math.pi` |
+| path | `isdir` / `isfile` / `ext` / `mkdir` | Windows helpers |
+| table | `keys` / `values` / `copy` | Shallow copy for number/string keys |
+
+## Vyrn v1.6.13  
+
+| Feature | Syntax / API | Notes |
+|---------|--------------|-------|
+| StructMeta cache | table meta | `tid→smid` cache; refresh on `_typename` set / clear. Since 1.6.109 (PB VM + libvyrnrt): the first struct binding fixes the slot layout; a later `_typename` change keeps it, so `t["field"]` / `pairs` / `table.fields` still read the original fields; a plain name never locks a layout. Static typed access through another struct type stays slot-based. Since 1.6.110 a strict-mode type check (`CHECK_TYPE` on typed params, typed `let` and returns) for struct `B` rejects a table whose locked layout is another struct whose fields do not start with `B`'s fields in order: `expected B, got B with struct A layout` (PB VM + libvyrnrt). A layout that starts with `B`'s fields (prefix) passes. Non-strict annotations are not checked at runtime, so non-strict code keeps the slot-based limit |
+| GC mark by metaIdx | GC | alive/marked arrays; no list scan per `MarkTable` |
+| Faster call/return stack | VM | in-place RETURN/YIELD; move returns onto call slot; PlaceReturnsAt for builtins |
+| Flat user CALL dispatch | VM | Ordinary script `OP_CALL*` continue in the same `RunFunc` loop (no nested host call); `pcall` / host invoke still nest |
+| `OP_CALL_KNOWN` | VM / compiler | Known non-closure `def`/`let` callee: skip callee load; insn `b` = funcId |
+| `OP_LE_LOCAL_K_JMP` | VM / peephole | `local[a&255] <= const[(a>>8)&255]`; else jump to `b` |
+| `OP_LE_LOCAL_I_JMP` | VM / peephole | same with u8 immediate in `a` mid-byte |
+| `OP_LOAD_LOCAL_SUB_K` | VM / peephole | push `local[a] - const[b]` |
+| `OP_LOAD_LOCAL_SUB_I` | VM / peephole | push `local[a] - b` (u8 imm) |
+| `OP_RETURN_LOCAL` | VM / peephole | return `local[a]` (fused load+return) |
+| `OP_CALL_KNOWN_1` | VM / peephole | `CALL_KNOWN` with argc=1; `a`=funcId |
+| `OP_CALL2_ADD_KNOWN` | VM / peephole | `f(local-imm1)+f(local-imm2)`; `a`=funcId, `b` packs lid/imm1/imm2 |
+| `OP_CALL2_ADD_RET` | VM / peephole | same as `CALL2_ADD_KNOWN`, then return 1 from the current frame |
+| `fastBaseImm` | Compiler / VM | Prologue `LE_LOCAL_I_JMP`+`RETURN_LOCAL` → call sites skip frame when arg ≤ imm |
+| `OP_LE_JMP_FALSE` / `OP_LT_JMP_FALSE` | VM / peephole | pop2 + compare; jump to `a` if false (`b=1` swaps for GE/GT) |
+| Stack Drop / PushNumber | VM | POP/jumps avoid CopyValue; LEN/PUSH_*/LOAD_* write stack directly |
+| LOAD_LOCAL number fast-path | VM | number locals/globals/enclosing via `PushNumber` |
+| get2d/set2d RB emit | Compiler | bare-ident + row-base → no POP/SWAP reshape. Since 1.6.110 the only row-base source is the guarded loop hoist (`ROWBASE` bit); a user-written `let rb = (r-1)*cols` is never reused as a row base, so `get2d(t, r, c, cols)` always checks `cols` |
+| Power-of-2 table hash | `HashStringKey` / probe | `& (cap-1)` when capacity is 2ⁿ; number keys skip string `KeyEquals` |
+| Dense / string GET_TABLE | VM | peek-stack dense number path; separate string-key branch |
+| SET_TABLE / SET_STRUCT_FIELD peek | VM | leave table on stack; dense number → `TableSetDense` |
+| GET2D_RB dense number | VM | peek + `TryGetDenseNumber` (no triple Pop) |
+| Skip get2d/set2d method load | Compiler | inline path does not emit `table.get2d` GET_TABLE |
+| `OP_GET2D_RB_LLL` / `SET2D_RB_LLLL` | peephole | locals-packed 2D get/set (no LOAD×3/4) |
+| `OP_GET_TABLE_LL` / `SET_TABLE_LL_K` | peephole | `t[k]` / `t[k]=const` from local lids |
+| `OP_ACCUM_MUL_GET2D_LLL` | peephole | `sum += get2d_lll * get2d_lll` |
+| `OP_STORE_MUL_LOCAL_SUB_I` | peephole | `local[dst]=(local[sub]-imm)*local[mul]`. a bit 24 (`ROWBASE`, 1.6.109, compiler-only 2D row-base hoist): `dst = -1` when `local[mul] < 1`, so the `*_RB` op raises the get2d/set2d argument error; older runtimes ignore the bit (recompile `.vyrnc`) |
+| `OP_LE_LOCAL_LOCAL_JMP` / `INC_LOCAL_JMP` | peephole | counted-loop compare / inc+back-edge |
+| `OP_ADD_LOCAL_LOCAL_STORE` | peephole | `local[dst]+=local[src]` |
+| Nil-stub call elision | Compiler | empty `return` funcs skip args; `PUSH_NIL`+`POP` deleted |
+| CALL_KNOWN fallback insert | Compiler | if upvalues appear during args, insert callee LOAD before args |
+| CALL_KNOWN nested defer | Compiler | `f(g())` stacks deferred callee loads so both sites can emit `CALL_KNOWN` |
+| Dense number CopyValue skip | Value | `TableSetDense` / `TableTryGetDense` avoid string field assign |
+| Open-address hash probe | Value | first empty slot ends probe (no tombstones) |
+| GC clear marks | GC | scan `TableAlive[]` instead of `ForEach` tables list |
+| In-place CONCAT | `OP_CONCAT` | `string..string` / `string..number` / `number..string` without generic BinaryOp |
+
 ## Vyrn v1.6.12  
 
 | Feature | Syntax / API | Notes |
