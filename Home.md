@@ -7,6 +7,7 @@
 - [Struct](https://github.com/jiowcl/Vyrn/wiki/Struct)  
 - [Dialect](https://github.com/jiowcl/Vyrn/wiki/Dialect)  
 - [Built-in](https://github.com/jiowcl/Vyrn/wiki/Built%E2%80%90in)  
+- [IDE](https://github.com/jiowcl/Vyrn/wiki/IDE)  
 
 ## Vyrn v1.6.41  
 
